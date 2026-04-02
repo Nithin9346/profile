@@ -1,10 +1,10 @@
 import React from "react";
 import { useState } from "react";
 function Profile(){
-    let [user,setuser]= useState (true);
+    let [user,setuser]= useState ("signup");
     return(
         <>
-        { user?
+        { user === "signup"?
        <div>
          <label>
             <b>Signup Page</b></label>
@@ -17,11 +17,11 @@ function Profile(){
               <input type="numbers" placeholder="phone no"></input>
           </ol>
           <p>Already Have An account
-            <button onClick={()=>setuser(false)}> login</button>
+            <button onClick={()=>setuser("login")}> login</button>
             </p>
           </div>
           
-         :
+         : user ==="login"?
            <div>
           <label>
             <b>Login Page</b></label>
@@ -29,10 +29,15 @@ function Profile(){
             <input type="email" placeholder="email"></input><br></br>
             <input type="password" placeholder="password"></input>
           </ol>
-          <button onClick={()=>setuser(true)}>logout</button>
+          <button onClick={()=>setuser("profile")}>submit</button>
           <p>New user
-          <button onClick={()=>setuser(true)}>Signup</button></p>
+          <button onClick={()=>setuser("signup")}>Signup</button></p>
            </div>
+           :user==="profile"?
+           <div>
+            <h1>Profile page</h1>
+             <p>hellow user</p>
+           </div>: null
          }
        
         </>
